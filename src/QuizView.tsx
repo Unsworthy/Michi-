@@ -49,7 +49,7 @@ export default function Quiz({ title, questions, onFinish, onClose }: { title: s
       {q.s && <button className="btn" onClick={() => say(q.s!)}>{tr('Putar suara')}</button>}
       {q.o.map(o => (
         <button key={o} disabled={picked !== null} className={`btn block w-full text-left ${picked && o === q.a ? '!border-green-600 !text-green-600' : picked === o ? '!border-red-600 !text-red-600' : ''}`}
-          onClick={() => { setPicked(o); sound(o === q.a); if (o === q.a) setRight(right + 1) }}>{o}</button>
+          onClick={() => { setPicked(o); sound(o === q.a); if (o === q.a && q.n) setTimeout(() => say(q.n!), 350); if (o === q.a) setRight(right + 1) }}>{o}</button>
       ))}
       {picked && <><p className="pop text-xl">{picked === q.a ? '⭕ 正解！' : '❌ 残念…'}</p><p>{q.x && tr(q.x)}</p><button className="btn primary" onClick={next}>{tr('Lanjut')}</button></>}
     </div>

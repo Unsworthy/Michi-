@@ -1,3 +1,4 @@
+import { say } from './QuizView'
 import { useSaved } from './useSaved'
 import Fx from './Fx'
 import { sound } from './sound'
@@ -33,7 +34,7 @@ export default function KanaGame() {
         <div key={i} className={`enter ${picked ? (picked === q.a ? 'win' : 'lose') : ''}`}>{picked === q.a && <Fx />}<p className="text-2xl">{tr(q.q, q.v)}</p>
         <div className="grid grid-cols-2">{q.o.map(o => <button key={o} disabled={picked !== ''}
           className={`btn text-xl ${picked && o === q.a ? '!border-green-600 !text-green-600' : picked === o ? '!border-red-600 !text-red-600' : ''}`}
-          onClick={() => { setPicked(o); sound(o === q.a); if (o === q.a) setRight(right + 1) }}>{o}</button>)}</div>
+          onClick={() => { setPicked(o); sound(o === q.a); if (o === q.a) setTimeout(() => say(/[ぁ-ヶ]/.test(q.a) ? q.a : q.v?.x ?? ''), 350); if (o === q.a) setRight(right + 1) }}>{o}</button>)}</div>
         {picked && <button className="btn primary" onClick={() => { setI(i + 1); setPicked('') }}>{tr('Lanjut')}</button>}</div>
       </> : <p className="text-2xl">{tr('Benar {r} dari {n}', { r: right, n: round.qs.length })} 🎉</p>}
       <button className="btn" onClick={reset}>{tr('Acak lagi')}</button>

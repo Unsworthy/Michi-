@@ -1,0 +1,9 @@
+.ngambang { display: inline-block; animation: ngambang 3s ease-in-out infinite; }
+.hero { animation: langit 14s ease-in-out infinite alternate; }
+.badge { animation: ngambang 3s ease-in-out infinite; }
+.sakura { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.sakura span { position: absolute; top: -2rem; opacity: .7; animation: jatuh linear infinite; }
+@keyframes ngambang { 50% { transform: translateY(-5px); } }
+@keyframes langit { from { background-position: 100% 100%; } to { background-position: 90% 80%; } }
+@keyframes jatuh { to { transform: translate(60px, 108vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sakura { display: none; } }

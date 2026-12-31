@@ -13,6 +13,7 @@ import Tracker from './Tracker'
 import Back from './Back'
 import VoiceWarning from './VoiceWarning'
 import Profile from './Profile'
+import Karakter, { Sakura } from './Karakter'
 import KanaGame from './KanaGame'
 import GambarQuiz from './GambarQuiz'
 import { X } from './content.js'
@@ -51,7 +52,7 @@ function Home() {
   const load = useCallback(async () => {
     const [p, a] = await Promise.all([
       db.from('lesson_progress').select('level,lesson'),
-      db.from('attempts').select('*').order('created_at', { ascending: false }).limit(200),
+      db.from('attempts').select('*').order('created_at', { ascending: false }).limit(1000),
     ])
     setError(p.error?.message ?? a.error?.message ?? '')
     setDone(new Set(p.data?.map(r => `${r.level}-${r.lesson}`)))
@@ -81,6 +82,7 @@ function Home() {
 
   return (
     <main>
+      <Sakura />
       <header className="hero">
         <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">道 Michi</h1><div><button className="btn" onClick={() => setTab('Profil')}>👤 {tr('Profil')}</button><button className="btn" onClick={() => { forget(); db.auth.signOut() }}>{tr('Keluar')}</button></div></div>
         <p>{tr('Michi artinya “jalan”. {n} pelajaran sudah kamu lewati.', { n: done.size })}</p>
@@ -89,6 +91,7 @@ function Home() {
       {error && <p className="note bad">{error}</p>}
       <VoiceWarning />
 
+      {tab === 'Tracker' && <Karakter lessons={done.size} scores={history.map(h => h.score)} />}
       {tab === 'Tracker' && <Tracker data={data} done={done} history={history}
         onStudy={l => { setLevel(l); setOpen(null); setTab('Belajar'); scrollTo(0, 0) }} />}
 
@@ -99,7 +102,7 @@ function Home() {
         {([['Hiragana', HIRA], ['Katakana', KATA]] as const).map(([name, list]) => <details key={name} className="card">
           <summary>{tr('Tahap 0')}: {name}</summary>
           <div className="grid grid-cols-5 gap-1">{list.map(([c, r]) => <button key={c} className="btn" onClick={() => say(c)}><span className="text-2xl">{c}</span><br /><small>{r}</small></button>)}</div>
-          <button className="btn primary" onClick={() => setRun({ kind: 'kana', title: `Kuis ${name}`, level: null, questions: shuffle([...list]).slice(0, 15).map(([c, r]) => ({ ...makeQ('Cara baca {x}', r, list.map(z => z[1])), v: { x: c } })) })}>{tr('Kuis')} {name}</button>
+          <button className="btn primary" onClick={() => setRun({ kind: 'kana', title: `Kuis ${name}`, level: null, questions: shuffle([...list]).slice(0, 15).map(([c, r]) => ({ ...makeQ('Cara baca {x}', r, list.map(z => z[1])), v: { x: c }, n: c })) })}>{tr('Kuis')} {name}</button>
         </details>)}
         {levels}
         {current ? <>

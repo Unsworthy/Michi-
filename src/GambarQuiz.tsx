@@ -55,13 +55,13 @@ export default function GambarQuiz() {
       {picked === q.answer && <Fx />}
       <small>{tr('soal {i} dari {n}', { i: i + 1, n: round.length })}</small>
       <div className="my-3 grid place-items-center rounded-xl bg-gray-200 p-4">
-        {q.img.startsWith('/') ? <img src={import.meta.env.BASE_URL + q.img.slice(1)} alt="" className="h-44 w-44" /> : <span className="text-8xl">{q.img}</span>}
+        {q.img.startsWith('/') ? <img src={import.meta.env.BASE_URL + q.img.slice(1)} alt="" className="ngambang h-44 w-44" /> : <span className="text-8xl">{q.img}</span>}
       </div>
       <p>{tr('Ubah ke Romaji (huruf Latin)!')}</p>
       <button className="text-3xl" onClick={() => say(q.kata)}>「{q.kata}」🔊</button>
       <div className="grid grid-cols-2">{q.options.map((o, n) => <button key={o} disabled={picked !== ''}
         className={`btn text-left ${picked && o === q.answer ? '!border-green-600 !text-green-600' : picked === o ? '!border-red-600 !text-red-600' : ''}`}
-        onClick={() => { setPicked(o); sound(o === q.answer); if (o === q.answer) setRight(right + 1) }}>{'abcd'[n]}) {o}</button>)}</div>
+        onClick={() => { setPicked(o); sound(o === q.answer); if (o === q.answer) setTimeout(() => say(q.kata), 350); if (o === q.answer) setRight(right + 1) }}>{'abcd'[n]}) {o}</button>)}</div>
       {picked && <button className="btn primary w-full" onClick={next}>{tr('Lanjut')}</button>}
       <p className="mt-2 text-xs opacity-70">Twemoji (CC BY 4.0)</p>
     </div> : <div className="card enter text-center">

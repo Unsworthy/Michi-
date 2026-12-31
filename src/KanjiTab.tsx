@@ -50,7 +50,7 @@ export default function KanjiTab({ data }: { data: Data }) {
         <button key={i} className={`btn ${passed.has(name(level, i)) ? '!border-green-600 !text-green-600' : ''}`} onClick={() => setSet(i)}>{i + 1}</button>)}
     </div> : <>
       <Back label={tr('Daftar set')} onClick={() => { setSet(null); setChar('') }} />
-      <button className="btn primary" onClick={() => setQuestions(shuffle(list).map(k => ({ ...makeQ('Arti kanji {x}?', meaning(k, 3, 2), data[level].k.map(z => meaning(z, 3, 2))), r: romaji(k[1]), v: { x: k[0] } })))}>{tr('Tes set ini')}</button>
+      <button className="btn primary" onClick={() => setQuestions(shuffle(list).map(k => ({ ...makeQ('Arti kanji {x}?', meaning(k, 3, 2), data[level].k.map(z => meaning(z, 3, 2))), r: romaji(k[1]), v: { x: k[0] }, n: k[1].split('、')[0].replace(/[.-]/g, '') })))}>{tr('Tes set ini')}</button>
       {char && <div className="card"><Write char={char} /></div>}
       {list.map(k => <div key={k[0]} className="card flex items-center justify-between">
         <div><span className="text-3xl">{k[0]}</span> {meaning(k, 3, 2)}<br /><small>{k[1]}</small>{romajiOn() && <><br /><small>{romaji(k[1])}</small></>}</div>

@@ -1,5 +1,12 @@
 export type Lang = 'id' | 'en' | 'ja'
 const D: Record<string, string[]> = {
+ "{n} XP lagi untuk naik level": ["{n} XP to the next level", "次のレベルまで{n} XP"],
+ "Profil": ["Profile", "プロフィール"],
+ "Profil tersimpan.": ["Profile saved.", "保存しました。"],
+ "Target": ["Target", "目標"],
+ "Unduh kartu pamer": ["Download brag card", "自慢カードを保存"],
+ "Edit profil": ["Edit profile", "プロフィール編集"],
+ "Simpan": ["Save", "保存"],
  "{a} dari {b} set lulus. Lulus semua set (nilai minimal 70%) untuk membuka level berikutnya.": ["{a} of {b} sets passed. Pass every set (70% or higher) to unlock the next level.", "{b}セット中{a}セット合格。全セット合格（70%以上）で次のレベルが開きます。"],
  "Kosakata dan kanji": ["Vocabulary and kanji", "語彙と漢字"],
  "Keluar dari latihan?": [
