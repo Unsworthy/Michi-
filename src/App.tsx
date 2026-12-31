@@ -12,6 +12,7 @@ import KanjiTab from './KanjiTab'
 import Tracker from './Tracker'
 import Back from './Back'
 import VoiceWarning from './VoiceWarning'
+import Profile from './Profile'
 import KanaGame from './KanaGame'
 import GambarQuiz from './GambarQuiz'
 import { X } from './content.js'
@@ -41,7 +42,7 @@ function Home() {
   const [data, setData] = useState<Data>()
   const [done, setDone] = useState(new Set<string>())
   const [history, setHistory] = useState<Attempt[]>([])
-  const [tab, setTab] = useSaved<(typeof TABS)[number]>('tab', 'Tracker')
+  const [tab, setTab] = useSaved<(typeof TABS)[number] | 'Profil'>('tab', 'Tracker')
   const [level, setLevel] = useSaved<Level>('level', 'N5')
   const [open, setOpen] = useSaved<number | null>('open', null)
   const [run, setRun] = useSaved<Running | null>('run', null)
@@ -81,7 +82,7 @@ function Home() {
   return (
     <main>
       <header className="hero">
-        <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">道 Michi</h1><button className="btn" onClick={() => { forget(); db.auth.signOut() }}>{tr('Keluar')}</button></div>
+        <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">道 Michi</h1><div><button className="btn" onClick={() => setTab('Profil')}>👤 {tr('Profil')}</button><button className="btn" onClick={() => { forget(); db.auth.signOut() }}>{tr('Keluar')}</button></div></div>
         <p>{tr('Michi artinya “jalan”. {n} pelajaran sudah kamu lewati.', { n: done.size })}</p>
       </header>
       <nav className="tabs">{TABS.map(t => <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>{tr(t)}</button>)}</nav>
@@ -90,6 +91,9 @@ function Home() {
 
       {tab === 'Tracker' && <Tracker data={data} done={done} history={history}
         onStudy={l => { setLevel(l); setOpen(null); setTab('Belajar'); scrollTo(0, 0) }} />}
+
+      {tab === 'Profil' && <Profile lessons={done.size} tests={history.length}
+        average={history.length ? Math.round(history.reduce((s, h) => s + h.score, 0) / history.length) : 0} />}
 
       {tab === 'Belajar' && <>
         {([['Hiragana', HIRA], ['Katakana', KATA]] as const).map(([name, list]) => <details key={name} className="card">
