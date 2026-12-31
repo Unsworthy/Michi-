@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+:root {
+  --bg: light-dark(#fff3ee, #17112b);
+  --kartu: light-dark(#ffffff, #241b42);
+  --garis: light-dark(#f4cfc4, #3d3068);
+  --merah: #e8485f;
+  --jingga: #ff8a5c;
+}
+body {
+  font-family: 'Zen Maru Gothic', system-ui, sans-serif;
+  min-height: 100vh;
+  /* pola ombak Jepang (seigaiha) */
+  background:
+    radial-gradient(circle at 50% 100%, transparent 18px, #e8485f1f 19px 21px, transparent 22px 29px, #e8485f1f 30px 32px, transparent 33px) 0 0 / 64px 32px,
+    var(--bg);
+  background-attachment: fixed;
+}
+.hero {
+  position: relative; overflow: hidden; min-height: 9rem; border-radius: 1.6rem;
+  color: #fff; text-shadow: 0 1px 6px #000a;
+  background:
+    linear-gradient(90deg, #0b0a2a99, transparent 70%),
+    url('/background.jpeg') right bottom / cover no-repeat, #2b1b5a;
+  box-shadow: 0 14px 30px #a8356f55;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero .btn { background: #ffffff26; border-color: #fff6; box-shadow: none; }
+.card { background: var(--kartu); border: 2px solid var(--garis); border-radius: 1.3rem; box-shadow: 0 6px 0 var(--garis); margin: .9rem 0; }
+.btn, .back { background: var(--kartu); border: 2px solid var(--garis); border-radius: 1rem; box-shadow: 0 4px 0 var(--garis); font-weight: 700; }
+.btn:active, .back:active { box-shadow: none; transform: translateY(4px); }
+.primary, .badge, .langs .on { background: linear-gradient(135deg, var(--merah), var(--jingga)); border-color: transparent; color: #fff; }
+.tabs { display: grid; gap: .3rem; background: var(--kartu); border: 2px solid var(--garis); border-radius: 2rem; padding: .35rem; margin: 1rem 0; top: .4rem; }
+.tabs button { border: 0; border-radius: 2rem; font-weight: 700; }
+.tabs .on { background: linear-gradient(135deg, var(--merah), var(--jingga)); color: #fff; }
+.field { border: 2px solid var(--garis); border-radius: 1rem; background: var(--kartu); }
+.road { border-left: 5px dotted var(--merah); }
+.road li::before { content: "🌸"; background: none; left: -2.1rem; font-size: 1.4rem; line-height: 1; }
+.road li.ready::before { content: "⛩️"; background: none; }
+.level.now { border-color: var(--merah); box-shadow: 0 6px 0 var(--merah); }
+progress { appearance: none; height: .8rem; border: 0; border-radius: 1rem; overflow: hidden; background: #8883; }
+progress::-webkit-progress-bar { background: #8883; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--merah), var(--jingga)); border-radius: 1rem; }
+.ring span { background: var(--kartu); }
+
+/* animasi benar/salah yang lebih halus */
+.card.win { animation: none; }
+.card.lose { animation: shake .2s; }
+.pop { animation: fade .2s; font-size: 1rem; }
+.fx i { width: 5px; height: 7px; animation-duration: .5s; }
+
+@keyframes shake { 33% { transform: translateX(-2px); } 66% { transform: translateX(2px); } }
+@keyframes burst {
+  from { transform: rotate(var(--a)) translateY(0); }
+  to { transform: rotate(var(--a)) translateY(-45px); opacity: 0; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+/* kartu login di tengah */
+form.card {
+  margin: 12vh auto;
+  width: calc(100% - 2rem);
+  padding: 1.8rem;
+  text-align: center;
+}
+
+
+.akar-icons--eye {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M21.257 10.962c.474.62.474 1.457 0 2.076C19.764 14.987 16.182 19 12 19s-7.764-4.013-9.257-5.962a1.69 1.69 0 0 1 0-2.076C4.236 9.013 7.818 5 12 5s7.764 4.013 9.257 5.962'%2F%3E%3Ccircle cx='12' cy='12' r='3'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-color: currentColor;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+    mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.akar-icons--eye-closed {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  --svg: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 10s3.5 4 10 4s10-4 10-4M4 11.645L2 14m20 0l-1.996-2.352M8.914 13.68L8 16.5m7.063-2.812L16 16.5'%2F%3E%3C%2Fsvg%3E");
+  background-color: currentColor;
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
